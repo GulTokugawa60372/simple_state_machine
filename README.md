@@ -36,3 +36,10 @@ Many state machine libraries treat an event that is not valid from the current s
 ## The awkward edge
 
 The transition table is validated at construction time and then frozen.  Every target state must also be a key in the table, so the machine is closed and cannot reach an undeclared state.  If you build the table dynamically, finish it before constructing the machine; mutating the original dictionary afterwards has no effect on the machine.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
